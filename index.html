@@ -78,7 +78,7 @@ footer.site .band .dv{position:absolute;right:16px;top:0;bottom:0;display:flex;a
 .tut{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
 .tut .card{display:flex;flex-direction:column;gap:8px}
 .tut .ic{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;background:var(--y);color:var(--gd)}
-.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:0 30px}a{color:var(--g)}.big{font-size:52px;font-weight:700;color:var(--g);line-height:1}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:0 30px}a{color:var(--g)}.vid{position:relative;aspect-ratio:16/9;background:#10301F;border-radius:12px;overflow:hidden;margin-top:6px}.vid iframe,.vid video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}.sharec{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.sharec img{width:150px;height:150px;border:1px solid var(--line);border-radius:12px}.two{border:2px solid var(--y);background:#fffdf5;margin-bottom:6px}.big{font-size:52px;font-weight:700;color:var(--g);line-height:1}
 .drow{display:grid;grid-template-columns:130px 1fr 54px;gap:10px;align-items:center;padding:6px 0;font-size:14px}
 .drow .bigbar{height:14px}.drow small{color:var(--mut)}
 @media(max-width:640px){.clock b{font-size:16px}.drow{grid-template-columns:96px 1fr 46px}}
@@ -89,6 +89,14 @@ footer.site .vrow,footer.site .person{display:flex;gap:12px;align-items:center;m
 footer.site .vb{min-width:52px;text-align:center;padding:6px 8px;border-radius:99px;background:rgba(255,255,255,.14);font-weight:700}footer.site .vb.now{background:var(--y);color:var(--gd)}
 footer.site .av{width:44px;height:44px;border-radius:50%;background:#fff;color:var(--g);display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}footer.site .av.y{background:var(--y);color:var(--gd)}
 footer.site .person span{color:#d9e8b0;font-size:12.5px}
+
+body.busy main,body.busy #app,body.busy nav{pointer-events:none}
+#busyov{position:fixed;inset:0;background:rgba(247,247,247,.72);display:none;align-items:center;justify-content:center;z-index:99;padding:20px}
+.bar select{width:auto;min-width:200px;flex:0 1 260px}
+#busyov .bcard{background:#fff;border:2px solid #F2A81D;border-radius:18px;padding:22px 26px;max-width:420px;text-align:center;box-shadow:0 10px 30px rgba(1,79,33,.18)}
+#busyov .bmsg{font-size:18px;line-height:1.45;color:#014F21;margin-top:10px}
+.spin{width:38px;height:38px;margin:0 auto;border:5px solid #dfeadf;border-top-color:#014F21;border-radius:50%;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
 </style></head><body>
 <header class="top"><div class="wrap"><div class="bar">
 <div class="brand"><img src="data:image/png;base64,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" alt=""><div>Project SUBAY<small>SUBAY: to follow and keep track of every coaching cycle</small></div></div><div class="sp"></div><div class="clock" id="clock"></div><div class="who" id="who"></div></div>
@@ -103,9 +111,12 @@ footer.site .person span{color:#d9e8b0;font-size:12.5px}
 <script>
 'use strict';
 var APP_URL='https://script.google.com/macros/s/AKfycbzaO2EcVYWRFvqJCoa6xKlcKIy9Iyo0gMfV5Pc6Qnwmx10XNimskLaal3cVQSJk_5oi/exec';
-var SITE_URL='https://markjumilpadillausa.github.io/ProjectSUBAY/';
-var APP_QR='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAATgAAAE4CAIAAABAHXg9AAAHYElEQVR4Xu3dQY4bRxBEUY+gk+hEOqpP5KOoDQNeugyHkTnVIb23JnqKTX70IkDp43me34B3+/Lu4wF/ESoUECoUECoUECoUECoUECoUECoUECoUECoUECoUECoUECoUECoUECoUECoUECoUECoUECoUECoUECoUECoUECoU+Dp1xi/fv01datWP3//4x+un59++Tup0/qlzbjud8yT9vG5J39fx/d56A8B/J1QoIFQoIFQoIFQoIFQoIFQoMLajnkztSKmpne1t50/Pk+6rU6bufyq9P1O2368nKhQQKhQQKhQQKhQQKhQQKhQQKhRY31FPpnanqd0s/d3m6fXpddL7MLWLpn936j7fkr7fk1v3wRMVCggVCggVCggVCggVCggVCggVClzbUd8m3SfT10/tb1N74JS3nedn5YkKBYQKBYQKBYQKBYQKBYQKBYQKBeyof5vaOVNTe2x6nZP0PqS/v516/a/GExUKCBUKCBUKCBUKCBUKCBUKCBUKXNtR073ulvT3llN75kl6nlve9vm+7TwpT1QoIFQoIFQoIFQoIFQoIFQoIFQosL6jtux+6f7Z8vop2+93Ssv3LeWJCgWECgWECgWECgWECgWECgWECgU+nucpOOa+dH+79e/Tpuc82T5/urvy7zxRoYBQoYBQoYBQoYBQoYBQoYBQocDYjpruZukemO5+qfT66b8Tu31/pmy/rynp/TxJrzP1vU15okIBoUIBoUIBoUIBoUIBoUIBoUKB9R01le54t6T728nULpdeZ9utXfokPc/Udaa+z56oUECoUECoUECoUECoUECoUECoUGDs/0dNd6p0X0p3y6nXT0l3zvT+pK9vuT/p+zqZuv/pdaZ4okIBoUIBoUIBoUIBoUIBoUIBoUKBsR013eVO0p0q/btve33q1vlPpnbOqR1+6v5sv9+UJyoUECoUECoUECoUECoUECoUECoUGPt3fVNTe9fU/pZ62/nT80xJd+8pU/ttet/S10/xRIUCQoUCQoUCQoUCQoUCQoUCQoUCY79HPUl3p1uvPzntdVP77dQOObUrpp9jKr1vqfT708ITFQoIFQoIFQoIFQoIFQoIFQoIFQqs76gnU/thev10b/xpd7nv30a+nun9TG3vrun1t9/v8fuc3jjg8wkVCggVCggVCggVCggVCggVCqzvqOlONSXdu6b20u33O3XOKekeO/X73pP0/qffk1s8UaGAUKGAUKGAUKGAUKGAUKGAUKHA2I6a7nvp3nWSXufWbpb+3fR+tnjb+0p34Fs8UaGAUKGAUKGAUKGAUKGAUKGAUKHA2I46Jd1FT9LdcurvpudJd8V090t//3myfc70fW1Lvz/p/Ul5okIBoUIBoUIBoUIBoUIBoUIBoUKB1+2o6R51ev3bdrnU9vnT+3ySnjPdq6f2zJP0POl1pniiQgGhQgGhQgGhQgGhQgGhQgGhQoFrO2q6423vdSfpjpfavn5631Jv2yFvnSf9Pqc8UaGAUKGAUKGAUKGAUKGAUKGAUKHAx/M8q8dM96Xt3W/Krb3uJL3P29dpsf19m9rJPVGhgFChgFChgFChgFChgFChgFChwNjvUdM9Kn19ultOvf5t0vv2Ntt770m6Z6av3/5cPFGhgFChgFChgFChgFChgFChgFChwNiOOrU7Te2f6V6X7mDp+01fn5q6b9vnTE19junnm75+mycqFBAqFBAqFBAqFBAqFBAqFBAqFBjbUU/SHWxKuiuepNd52w6Znj+9D9um7md6H9K/u727eqJCAaFCAaFCAaFCAaFCAaFCAaFCgbH/HzXdS9PdaWrXSve0k+3rTJn6XKbu/9uk7+sWT1QoIFQoIFQoIFQoIFQoIFQoIFQoMLajtkt33ZN0X01fn5q6/vbemO69qfTz3X6/KU9UKCBUKCBUKCBUKCBUKCBUKCBUKDD27/qmO9Ut6T52a4dMz3my/blsXz99X+l9S19/iycqFBAqFBAqFBAqFBAqFBAqFBAqFBjbUU9u7VRT+156nfR3len1t+/n1PWn9uft79Xb7v+JJyoUECoUECoUECoUECoUECoUECoUWN9RT9L96uRtu1+6H06df+p+ptL3m9p+X+n50/OMfb7pjQM+n1ChgFChgFChgFChgFChgFChwLUd9W3Sfewk/T3qtnTHm7oPqfSct+5/urtO8USFAkKFAkKFAkKFAkKFAkKFAkKFAnbU/2lq9zt52545dZ50h0xfn9p+X1M8UaGAUKGAUKGAUKGAUKGAUKGAUKHAtR11e4dMpedJ97d0D0zPczJ1zpP0nOl50t/3nl6fXie1fv30QMDnEyoUECoUECoUECoUECoUECoUWN9R093slu0d7CTdIbeln9fUfUvvQ/p3t99Xev6UJyoUECoUECoUECoUECoUECoUECoU+Hiep+CY8GvzRIUCQoUCQoUCQoUCQoUCQoUCQoUCQoUCQoUCQoUCQoUCQoUCQoUCQoUCQoUCQoUCQoUCQoUCQoUCQoUCQoUCQoUCQoUCfwKYtOn/rLBAUwAAAABJRU5ErkJggg==';
-var VER={first:'1.0',firstDate:'December 18, 2026',now:'1.4',nowDate:'December 19, 2026'};
+var SITE_URL='https://bit.ly/ProjectSUBAY';
+var APP_QR='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAV4AAAFeCAIAAABCSeBNAAAFeElEQVR42u3dwZFTQQxFUZkiEiIiVCIiFJo1G1PUp0t68jn78Xj8zaUXqtbrnFMAf/riIwCkAZAGQBoAaQCkAZAGQBoAaQCkAZAGQBoAaQCkAUAaAGkApAGQBkAaAGkApAGQBkAaAGkApAGQBkAaAGkAkAbg775erM73b8s+rF8/frZ8Gu9/7/tXvvezkf8T+k46NQDSAEgDIA2ANADSAEgDIA2ANABlGrICpri6puXuTSXe+4sSn8K997zvO+nUAEgDIA2ANADSAEgDIA2ANADSAJRpyJUTYF2zdIl/kanE9Cfo1ABIAyANgDQA0gBIAyANgDQA0gCUaUhqxqxk1xxe13znvslCpwZAGgBpAKQBkAYAaQCkAZAGQBqAMg2ZUdkH04FP5g5nziw+mUpM3O7t1ABIAyANANIASAMgDYA0ANIASANQpiErf+Jt5g7urlnJrlf+tP3dTg2ANADSAEgDIA2ANADSAEgDIA0A1TgNOXPPcteU3szbELumMPdNcDo1ANIASAMgDYA0AEgDIA2ANADSAFz1Ouf4FKL3aCfOd7qF0akBkAZAGgBpAKQBkAYfASANgDQA0gBUxN2QM+8OnHlH45NXvveeZ35W+37vzJtBnRoAaQCkAZAGQBoAaQCkAZAGQBqAcjfk1b3DiZNn+2ZDZz7Bfd+rtm+sOgLSAEgDIA2ANADSAEgDIA2ANABlGrJvpq2u3Xe4b79z11PYN+2aOMHp1ABIAyANgDQA0gBIAyANgDQA0gCUTdmVOQ83867ExEm7e5OjiZ/z+79o5s5xpwZAGgBpAKQBkAZAGgBpAKQBkAag3A15dUovcfvzvi3MM+/C3Lcpe+ZTcGoApAGQBkAaAGkApAGQBkAaAGkAyt2QlXmzYOQdft7Vf3qCie/ZqQGQBkAaAGkApAGQBkAaAGkApAGgxm7K7rodsOsWxos3/AVO+HW9q5nfOqcGQBoAaQCkAZAGQBoAaQCkAUAagBo7DTlzF3bi9ueZk5Qz91kn3uDY9p1UR0AaAGkApAGQBkAaAGkApAGQBqBMQ2ZurN4305Z4v2PiFvV9O8edGgBpAKQBkAZAGgBpAKQBkAZAGoAyDVnP5tL27cLeN3U689ZJt2w6NQDSAEgDIA2ANADSAEgDIA2ANABlGjJiAmzflu2uOym7Ju3sWJ//FJwaAGkApAGQBkAaAGkApAGQBkAagCCvc07cjYYVuNE4cWax613NnHdM3Dnu1ABIAyANgDQA0gBIAyANgDQA0gCUacjQndQzX3no/wxuQ6zsGVynBkAaAGkApAGQBkAaAGkApAGQBoBqvBtyYWUDJym7piH3vauZ92g6NQDSAEgDIA2ANADSAEgDIA2ANAAf4mviLuwaef/fzOnAxNnBxInVxP3dTg2ANADSAEgDIA2ANADSAEgDIA1AmYasjZuFu+bS9t2G+ORd3ZsdnPmtmzkr6dQASAMgDYA0ANIASAMgDYA0ANIAlGlItyEumId78q5m3v6YON3b9kmqIyANgDQA0gBIAyANgDQA0gBIA1CmIT/PvT3LNXL788zN0V1/b+LecKcGQBoAaQCkAZAGQBoAaQCkAZAGoExDsn6Dc428V/L9z87cdX5vRvPiXaf+SQPSAEgDIA2ANADSAEgDIA2ANABlGrIitwN3zf8lTtrNnErsekaJ845ODYA0ANIASAMgDYA0ANIASAMgDUCZhmy8STHxbshPm5V88sr3phK7nlHilm2nBkAaAGkApAGQBkAaAGkApAGQBiDI65zjUwCcGgBpAKQBkAZAGgBpAKQBkAZAGgBpAKQBkAZAGgCkAZAGQBoAaQCkAZAGQBoAaQCkAZAGQBoAaQCkAZAGAGkApAH4d78BtN1Bs8SdIdgAAAAASUVORK5CYII=';
+var BAYAN_URL='https://organization.blueshirt.work/login';
+var BAYAN_QR='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAV4AAAFeCAIAAABCSeBNAAAFeklEQVR42u3dwXFbMQxF0aeMK3FFKTUVpZQwa2+cxQ8FgDxnb1v6Uu4wMxjitdYKwFc/PAJAGgBpAKQBkAZAGgBpAKQBkAZAGgBpAKQBkAZAGgCkAZAGQBoAaQCkAZAGQBoAaQCkAZAGQBoAaQCkAZAGAGkA/u1jY3V+fh72sP78+l3yfr//u/s+o9v+7nnfSacGQBoAaQCkAZAGQBoAaQCkAZAGIKYhM3OKq+e0XNX73Td3+OQ375srffKObvtOOjUA0gBIAyANgDQA0gBIAyANgDQAMQ1pKrHJ+616R1WTlL6TTg2ANADSAEgDIA2ANADSAEgDIA0AGTENmcv2aJv/O3uS0qkBkAZAGgBpAKQBQBoAaQCkAZAGIKYhZ1T2wezgkwm/qr/b82ng1ABIAyANgDQA0gBIAyANgDQA0gDENGQm3LPoNb9nVtKnf/MUplMDIA2ANADSAEgDIA2ANADSAEgDENOQhVuYe76jfXu0J94rWfWzt30nnRoAaQCkAZAGQBoAaQCkAZAGQBqAS7zWWp5C81nJfTN8VXOHODUA0gBIAyANgDQA0uARANIASAMgDUBG3A3pDr+03+9cda/kvknKqm9d1b7yjU/SPx5AGgBpAKQBkAZAGgBpAKQBkAYgpiFTNuFXNS133t7wifOs503Zln0n1RGQBkAaAGkApAGQBkAaAGkApAGIaciu+53Pm4f7/jVX3WjYc5LytvsdnRoAaQCkAZAGQBoAaQCkAZAGQBqAS7zWWlfdSugddZj+7LmDe+KNlTZlA/5DAUgDIA2ANADSAEgDIA2ANABk692QVZN2Vff/VU28PfnZfb85LWclqz5fpwZAGgBpAKQBkAYAaQCkAZAGQBqAHHk35MTbH3vO0tn+PH0Tes/n7NQASAMgDYA0ANIASAMgDYA0ANIAxN2QmbnRuOpGw4mzklVzlhM/o4lP0qkBkAZAGgBpAKQBkAZAGgBpAKQBiGnIthONVVOYVXN4VXc09pwd3Ldl+7w92k4NgDQA0gBIAyANgDQA0gBIAyANQGzKLrxpLy1vFpy4R/u2jeRV92g6NQDSAEgDIA2ANADSACANgDQA0gBk6N2QE2f49k1h9twrPXGe9clr7rk3vOzbro6ANADSAEgDIA2ANADSAEgDIA1ATEPunIermktLy3slm87SFb2jnt+rqhsrnRoAaQCkAZAGQBoAaQCkAZAGQBqA2JQ9dB7uvM3RE++V7Dn92XOOtum+cnUEpAGQBkAaAGkApAGQBkAaAGkAYhqybjvweRuNz5sd7LlluyebsgH/oQCkAZAGQBoAaQCkAZAGAGkAUjgNeV1lTem9Za60bHN0y0lZpwZAGgBpAKQBkAZAGgBpAKQBkAaAJB+mA/OWmbaJU3pVn+C+v3vennSnBkAaAGkApAGQBkAaAGkApAGQBoBsnYbMwNvyqubwnjyrnhONPacw933rqnZ/b5yyVUdAGgBpAKQBkAZAGgBpAKQBkAYgpiG7TiVWTWFWTctVzSxWPeee91n2vFXUqQGQBkAaAGkApAGQBkAaAGkApAGIaUgO2NHc81bCXDbf2fNVOTUA0gBIAyANgDQA0gBIAyANgDQAMQ15oSczbfsm3p785iev+bx7NPc9SacGQBoAaQCkAZAGQBoApAGQBkAagBw5DTnx3kE3Vv6vv/vkVe2bSpz4m50aAGkApAGQBkAaAGkApAGQBkAagEu81loNtzDnsj3LVT/bc4/2bfu7nRoAaQCkAZAGQBoAaQCQBkAaAGkA0nYaEnBqAKQBkAZAGgCkAZAGQBoAaQCkAZAGQBoAaQCkAZAGQBoAaQCkAZAGAGkApAGQBkAaAGkApAGQBkAaAGkApAGQBuBofwHizxghxyUEvQAAAABJRU5ErkJggg==';
+var DEFAULT_VIDEOS={subay:'videos/project-subay-guide.mp4',bayan:'videos/bayan-academy-upload-guide.mp4'};
+var VER={first:'1.0',firstDate:'December 18, 2026',now:'1.5',nowDate:'December 19, 2026'};
 var $app=document.getElementById('app'),$nav=document.getElementById('nav'),$who=document.getElementById('who');
 var S={cfg:null,token:'',role:'',tab:'dash',d:null,a:null,busy:false,pendingForm:null};
 var FKEYS=['PRE','OBS','POST','GUIDE','LAC','MONTHLY'];
@@ -114,7 +125,19 @@ var MONTHS=['January','February','March','April','May','June','July','August','S
 
 function h(t,a){var e=document.createElement(t);a=a||{};for(var k in a){var v=a[k];if(k==='class')e.className=v;else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),v);else if(k==='value')e.value=v;else if(v!==false&&v!=null)e.setAttribute(k,v)}
  for(var i=2;i<arguments.length;i++){var c=arguments[i];if(c==null||c===false)continue;if(Array.isArray(c))c.forEach(function(x){x!=null&&e.append(x)});else e.append(c.nodeType?c:document.createTextNode(String(c)))}return e}
-function call(a,p){p=p||{};p.a=a;p.token=S.token;
+var BUSYMSG={submit:'Saving your report. Please wait a moment, we will be done shortly. Thank you for your patience.',saveSub:'Saving your changes. Please wait a moment. Thank you for your patience.',
+ login:'Signing you in. One moment please.',register:'Creating your account. One moment please.',forgot:'Resetting your PIN. One moment please.',changePin:'Saving your new PIN. One moment please.',
+ adminData:'Gathering the information for you. Thank you for waiting.',adminLog:'Opening the activity list. Thank you for waiting.',adminImage:'Opening the screenshot. One moment please.',myImage:'Opening the screenshot. One moment please.'};
+var LOCK=false,BTIMER=0,BSLOW=0;
+function showBusy(a){if(BTIMER)return;BTIMER=setTimeout(function(){var o=document.getElementById('busyov');if(!o){o=h('div',{id:'busyov',role:'status','aria-live':'polite'},h('div',{class:'bcard'},h('div',{class:'spin'}),h('div',{id:'busymsg',class:'bmsg'},'')));document.body.append(o)}
+  document.getElementById('busymsg').textContent=BUSYMSG[a]||'One moment please. We are getting that ready for you.';o.style.display='flex';
+  BSLOW=setTimeout(function(){var m=document.getElementById('busymsg');if(m)m.textContent='Still working on it. Thank you for your patience. Please keep this page open.'},8000)},350)}
+function hideBusy(){clearTimeout(BTIMER);clearTimeout(BSLOW);BTIMER=0;var o=document.getElementById('busyov');if(o)o.style.display='none';document.body.classList.remove('busy');LOCK=false}
+/* one action at a time: while the server is answering, new clicks are ignored and a gentle message is shown */
+function call(a,p){if(a==='init'||a==='stats')return callRaw(a,p);
+ if(LOCK)return new Promise(function(){});LOCK=true;document.body.classList.add('busy');showBusy(a);
+ return callRaw(a,p).then(function(r){hideBusy();return r},function(e){hideBusy();throw e})}
+function callRaw(a,p){p=p||{};p.a=a;p.token=S.token;
  if(window.google&&google.script&&google.script.run)return new Promise(function(res,rej){google.script.run.withSuccessHandler(function(r){try{r=JSON.parse(r)}catch(e){return rej(new Error('Bad reply.'))}r.ok?res(r.data):rej(new Error(r.error))}).withFailureHandler(function(e){rej(new Error(String(e&&e.message||e)))}).api(JSON.stringify(p))});
  return fetch(APP_URL,{method:'POST',body:JSON.stringify(p),redirect:'follow'}).then(function(r){return r.text()}).then(function(t){var r;try{r=JSON.parse(t)}catch(e){throw new Error('The server did not answer correctly. Please try again.')}if(!r.ok)throw new Error(r.error);return r.data}).catch(function(e){if(e&&e.message==='Failed to fetch')throw new Error('Cannot reach the server. Please check your internet and try again.');throw e})}
 function msg(box,type,text){box.innerHTML='';if(text)box.append(h('div',{class:type==='err'?'err':'okmsg',role:'alert'},text))}
@@ -139,10 +162,10 @@ function authView(mode){
   b.onclick=go;pn.onkeydown=function(e){e.key==='Enter'&&go()};
   box.append(h('p',{class:'hint'},'First time? Register first. Then sign in with the default PIN 2026. You will be asked to set your own PIN.'),F('DepEd email',em),F('PIN',pn),b,m);
  }else if(mode==='reg'){
-  var f={n:h('input',{autocomplete:'name',placeholder:'Full name, e.g. Maria Dela Cruz'}),p:h('input',{placeholder:'e.g. Master Teacher I'}),d:sel(S.cfg.districts,'','Choose district'),s:h('input',{placeholder:'School'}),e:h('input',{type:'email',placeholder:'yourname@deped.gov.ph'})};
+  var f={n:h('input',{autocomplete:'name',placeholder:'Full name, e.g. Maria Dela Cruz'}),p:h('input',{placeholder:'e.g. Master Teacher I'}),d:sel(S.cfg.districts,'','Choose district'),s:h('input',{placeholder:'School'}),e:h('input',{type:'email',placeholder:'yourname@deped.gov.ph'}),ph:h('input',{type:'tel',placeholder:'09XXXXXXXXX'})};
   var rb=h('button',{class:'btn',style:'width:100%;margin-top:16px'},'Register');
-  rb.onclick=function(){busy(rb,true);call('register',{name:f.n.value,position:f.p.value,district:f.d.value,school:f.s.value,email:f.e.value}).then(function(r){msg(m,'ok',r.message);busy(rb,false)}).catch(function(e){busy(rb,false);msg(m,'err',e.message)})};
-  box.append(F('Full name',f.n),F('Position',f.p),F('District',f.d),F('School',f.s),F('DepEd email',f.e,'You will use this email to sign in. Each person can register only once.'),rb,m);
+  rb.onclick=function(){busy(rb,true);call('register',{name:f.n.value,position:f.p.value,district:f.d.value,school:f.s.value,email:f.e.value,phone:f.ph.value}).then(function(r){msg(m,'ok',r.message);busy(rb,false)}).catch(function(e){busy(rb,false);msg(m,'err',e.message)})};
+  box.append(F('Full name',f.n),F('Position',f.p),F('District',f.d),F('School',f.s),F('DepEd email',f.e,'You will use this email to sign in. Each person can register only once.'),F('Contact number (optional)',f.ph),rb,m);
  }else if(mode==='fg'){
   var g={e:h('input',{type:'email'}),n:h('input',{}),s:h('input',{})},fb=h('button',{class:'btn',style:'width:100%;margin-top:16px'},'Reset my PIN to 2026');
   fb.onclick=function(){busy(fb,true);call('forgot',{email:g.e.value,name:g.n.value,school:g.s.value}).then(function(r){msg(m,'ok',r.message);busy(fb,false)}).catch(function(e){busy(fb,false);msg(m,'err',e.message)})};
@@ -181,18 +204,18 @@ function dashView(){
  var tn=teacherNames(d),tc=h('div',{class:'grid g2'});
  if(!tn.length)tc.append(h('div',{class:'card'},'No teachers yet. Upload your first report, or add a teacher below. Teachers you coach will appear here.'));
  tn.forEach(function(n){var t=d.teachers.filter(function(x){return norm(x.name)===norm(n)})[0]||{};
-  var c=h('div',{class:'card'},h('h3',{},n),h('div',{class:'hint'},(t.grade||'Grade not set')+(t.school?' | '+t.school:'')));
+  var c=h('div',{class:'card'},h('h3',{},n),h('div',{class:'hint'},[t.position,t.grade||'Grade not set',t.school].filter(Boolean).join(' | ')),t.email?h('div',{class:'hint'},t.email):'');
   ['PRE','OBS','POST','GUIDE'].forEach(function(k){c.append(chips(weeksSet(d.subs,k,n),T,SHORT[k]))});tc.append(c)});
  var mo=h('div',{class:'grid g2'});['LAC','MONTHLY'].forEach(function(k){var by={};subsOf(d.subs,k,'',true).forEach(function(s){by[s.month]=(by[s.month]||0)+1});
   var c=h('div',{class:'card'},h('h3',{},SHORT[k]),h('div',{class:'hint'},'Months uploaded and how many'));var r=h('div',{class:'chips'});
   MONTHS.forEach(function(m){r.append(h('span',{class:'chip'+(by[m]?' d':'')},by[m]?m.slice(0,3)+' x'+by[m]:m.slice(0,3)))});c.append(r);mo.append(c)});
- var nm=h('input',{placeholder:'Teacher name'}),ng=h('input',{placeholder:'Grade level'}),ab=h('button',{class:'btn s'},'Add teacher'),am=h('div',{});
- ab.onclick=function(){call('addTeacher',{name:nm.value,grade:ng.value}).then(function(){return loadDash()}).then(mtRender).catch(function(e){msg(am,'err',e.message)})};
+ var nm=h('input',{placeholder:'Teacher name'}),np=h('input',{placeholder:'Position, e.g. Teacher I'}),ng=h('input',{placeholder:'Grade level assigned'}),ne=h('input',{type:'email',placeholder:'teacher@deped.gov.ph'}),ab=h('button',{class:'btn',style:'margin-top:14px'},'Save teacher'),am=h('div',{});
+ ab.onclick=function(){call('addTeacher',{name:nm.value,position:np.value,grade:ng.value,email:ne.value}).then(function(){return loadDash()}).then(mtRender).catch(function(e){msg(am,'err',e.message)})};
  var drafts=d.subs.filter(function(s){return s.status==='Draft'}).sort(function(a,b){return b.updated.localeCompare(a.updated)}),dbox=null;
  if(drafts.length){dbox=h('div',{class:'card',style:'border:2px solid var(--y)'},h('h3',{},'Your drafts ('+drafts.length+')'),h('div',{class:'hint'},'Not uploaded yet. Open a draft to finish it and upload.'));drafts.forEach(function(s){dbox.append(h('div',{style:'display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);flex-wrap:wrap'},h('div',{style:'flex:1;min-width:200px'},h('b',{},SHORT[s.form]),' '+(s.teacher||'no teacher yet')+' | '+(S.cfg.forms[s.form].type==='cycle'?'Week '+(s.week||'?'):(s.month||'')),h('div',{class:'hint'},'Encoded '+s.created+(s.updated!==s.created?' | edited '+s.updated:''))),h('button',{class:'btn y s',onclick:function(){editSub(s)}},'Open draft')))})}
  $app.append(h('h1',{},'Hello, '+d.me.name.split(' ')[0]+'.'),h('div',{class:'hint'},d.me.school+' | '+d.me.district+' District'),
   h('h2',{},'Upload a report'),top,dbox?h('div',{style:'margin-top:14px'},dbox):'',h('h2',{},'Teachers you coach, week by week'),tc,h('h2',{},'Monthly forms'),mo,
-  h('h2',{},'Add a teacher'),h('div',{class:'card'},h('div',{class:'grid g3'},nm,ng,ab),am))}
+  h('h2',{},'Add or update a teacher'),h('div',{class:'card'},h('div',{class:'hint'},'Teachers you coach with the TEACEP Guide Tool are counted from this list. Type the same name to update a teacher.'),h('div',{class:'grid g2',style:'margin-top:8px'},F('Teacher name',nm),F('Position',np),F('Grade level assigned',ng),F('Teacher DepEd email',ne)),ab,am))}
 
 /* ---------- upload ---------- */
 var OCRP=null;
@@ -213,18 +236,18 @@ function uploadView(){
  var form=S.pendingForm;
  if(!form){$app.append(h('h1',{},'Which report are you uploading?'),h('div',{class:'hint'},'Choose the button that matches the form you are uploading.'));var g=h('div',{class:'grid g3',style:'margin-top:14px'});
   FKEYS.forEach(function(k){g.append(h('button',{class:'fbtn c-'+k,onclick:function(){S.pendingForm=k;mtRender()}},h('b',{},S.cfg.forms[k].label),h('span',{},S.cfg.forms[k].type==='cycle'?'Every week or cycle':'Every month')))});$app.append(g);return}
- var fm=S.cfg.forms[form],me=S.d.me,pre=S.d.prefill,cyc=fm.type==='cycle',manual=false,img='',names=teacherNames(S.d);
+ var fm=S.cfg.forms[form],me=S.d.me,pre={},cyc=fm.type==='cycle',manual=false,img='',names=teacherNames(S.d);
  var dz=h('div',{class:'drop'}),file=h('input',{type:'file',accept:'image/*',style:'display:none'}),pv=h('div',{}),st=h('div',{class:'hint'});
  var f={t:h('input',{list:'tl',placeholder:'Teacher name',autocomplete:'off'}),w:h('input',{type:'number',min:1,max:99,inputmode:'numeric',placeholder:'e.g. 5'}),mo:sel(MONTHS,MONTHS[new Date().getMonth()],''),
-  p:h('input',{value:pre.position||''}),g:h('input',{placeholder:'e.g. Grade 4'}),e:h('input',{type:'email',value:pre.email||''}),ph:h('input',{type:'tel',value:pre.phone||'',placeholder:'09XXXXXXXXX'}),
+  p:h('input',{placeholder:'e.g. Teacher I'}),g:h('input',{placeholder:'e.g. Grade 4'}),e:h('input',{type:'email',placeholder:'teacher@deped.gov.ph'}),ph:h('input',{type:'tel',placeholder:'09XXXXXXXXX'}),
   fo:sel(S.cfg.indicators,'','Choose the focus indicator')};
  var tl=h('datalist',{id:'tl'});names.forEach(function(n){tl.append(h('option',{value:n}))});
- f.t.addEventListener('change',function(){var t=S.d.teachers.filter(function(x){return norm(x.name)===norm(f.t.value)})[0];if(t&&t.grade&&!f.g.value)f.g.value=t.grade});
+ f.t.addEventListener('change',function(){var t=S.d.teachers.filter(function(x){return norm(x.name)===norm(f.t.value)})[0];if(t){if(t.grade&&!f.g.value)f.g.value=t.grade;if(t.position&&!f.p.value)f.p.value=t.position;if(t.email&&!f.e.value)f.e.value=t.email;if(t.phone&&!f.ph.value)f.ph.value=t.phone}});
  var conf=h('input',{type:'checkbox'}),note=h('div',{class:'warnbox',style:'display:none'},h('b',{},'Important: '),'the data you type here must be the same data that you uploaded in BAYAN Academy. Do not type anything that is not in your BAYAN Academy submission.'),
  confL=h('label',{style:'display:none;font-weight:400;margin-top:14px'},conf,' I confirm that the data I typed is the same data I uploaded in BAYAN Academy, and it is correct.');
  var sub=h('button',{class:'btn y',style:'flex:1;min-width:180px'},'Upload report'),dft=h('button',{class:'btn o',style:'flex:1;min-width:180px'},'Save as draft'),res=h('div',{});
- function setMode(m){manual=m;dz.style.display=m?'none':'';pv.style.display=m?'none':'';confL.style.display=m?'':'none';note.style.display=m?'':'none';mb.textContent=m?'I will upload a screenshot instead':'I will type the details myself'}
- var mb=h('button',{class:'btn o s',style:'margin-top:10px'},'I will type the details myself');mb.onclick=function(){setMode(!manual)};
+ function setMode(m){manual=m;dz.style.display=m?'none':'';pv.style.display=m?'none':'';confL.style.display=m?'':'none';note.style.display=m?'':'none';mb.textContent=m?'Switch to screenshot upload':'Or type the details myself, no screenshot'}
+ var mb=h('button',{class:'btn o s',style:'margin-top:10px'},'');mb.onclick=function(){setMode(!manual)};setMode(false);
  function take(blobOrFile){st.textContent='Preparing the screenshot...';fitImage(blobOrFile).then(function(c){img=c.toDataURL('image/jpeg',0.8);pv.innerHTML='';pv.append(h('img',{class:'prev',src:img,alt:'Your screenshot'}));
    if(img.length>2500000){st.textContent='Screenshot is too big, please use a smaller one.';img='';return}
    st.textContent='Reading the screenshot. This takes a few seconds...';return loadOCR().then(function(){return Tesseract.recognize(c,'eng')}).then(function(r){var o=parseOCR(r.data.text||'',form);
@@ -241,9 +264,9 @@ function uploadView(){
   var p={draft:draft,form:form,teacher:f.t.value,week:f.w.value,month:f.mo.value,position:f.p.value,grade:f.g.value,email:f.e.value,phone:f.ph.value,focus:cyc?f.fo.value:'',method:manual?'manual':'screenshot',confirmed:manual?conf.checked:false,image:manual?'':img};
   busy(btn,true);call('submit',p).then(function(r){msg(res,'ok',r.message);return loadDash()}).then(function(){setTimeout(function(){S.tab=draft?'dash':'mine';mtRender()},900)}).catch(function(e){busy(btn,false);msg(res,'err',e.message);res.scrollIntoView({behavior:'smooth',block:'center'})})}
  sub.onclick=function(){send(false,sub)};dft.onclick=function(){send(true,dft)};
- var grid=h('div',{class:'grid g2'},F(cyc?'Teacher observed':'Teacher (if the form is for one teacher)',f.t),cyc?F('Week or Cycle number',f.w):F('Month',f.mo),F('Your position',f.p),F('Grade level assigned',f.g),F('DepEd email',f.e),F('Contact number (optional)',f.ph,'Saved after your first upload and filled in for you next time.'),cyc?F('Focus indicator of this week',f.fo,'Helps us see which indicators you and the teacher worked on.'):null);
+ var grid=h('div',{class:'grid g2'},F(cyc?'Teacher observed':'Teacher (if the form is for one teacher)',f.t),cyc?F('Week or Cycle number',f.w):F('Month',f.mo),F("Teacher's position",f.p),F('Grade level assigned',f.g),F("Teacher's DepEd email",f.e),F("Teacher's contact number (optional)",f.ph,'The teacher profile is saved and filled in for you next time.'),cyc?F('Focus indicator of this week',f.fo,'Helps us see which indicators you and the teacher worked on.'):null);
  $app.append(h('div',{class:'bar',style:'padding:0'},h('h1',{},fm.label),h('div',{class:'sp'}),h('button',{class:'btn o s',onclick:function(){S.pendingForm=null;mtRender()}},'Change form')),
-  h('div',{class:'card'},dz,file,pv,st,mb),h('h2',{},'Summary'),h('div',{class:'card'},h('div',{class:'hint'},'You can edit anything here before you submit.'),tl,grid,note,confL,h('div',{style:'display:flex;gap:10px;flex-wrap:wrap;margin-top:14px'},dft,sub),res,h('div',{class:'hint',style:'margin-top:8px'},'Drafts can be finished later from your dashboard. Uploaded records can also be edited there, and every edit is time stamped.')));
+  h('div',{class:'card'},h('div',{class:'hint',style:'margin-bottom:10px'},h('b',{},'Two ways to upload: '),'add a screenshot, or type the details yourself.'),dz,file,pv,st,mb),h('h2',{},'Summary'),h('div',{class:'card'},h('div',{class:'hint'},'You can edit anything here before you submit.'),tl,grid,note,confL,h('div',{style:'display:flex;gap:10px;flex-wrap:wrap;margin-top:14px'},dft,sub),res,h('div',{class:'hint',style:'margin-top:8px'},'Drafts can be finished later from your dashboard. Uploaded records can also be edited there, and every edit is time stamped.')));
 }
 
 /* ---------- my records ---------- */
@@ -269,20 +292,38 @@ function editSub(s){var cyc=S.cfg.forms[s.form].type==='cycle',isD=s.status==='D
  var rb=h('button',{class:'btn o s',style:'margin-left:8px',onclick:function(){file.click()}},s.hasImage?'Replace screenshot':'Add screenshot');
  file.onchange=function(){file.files[0]&&fitImage(file.files[0]).then(function(c){img=c.toDataURL('image/jpeg',0.8);view.innerHTML='';view.append(h('img',{class:'prev',src:img,alt:'New screenshot'}),h('div',{class:'hint'},'New screenshot added. Press save to keep it.'))})};
  mo=modal([h('h2',{style:'margin-top:0'},(isD?'Draft: ':'Edit: ')+SHORT[s.form]),h('div',{class:'hint'},stamp(s).join('  |  ')),h('div',{style:'margin:10px 0'},vb,rb,file),view,tl,
-  h('div',{class:'grid g2'},F('Teacher',f.t),cyc?F('Week or Cycle',f.w):F('Month',f.mo),F('Position',f.p),F('Grade level',f.g),F('Email',f.e),F('Number',f.ph),cyc?F('Focus indicator',f.fo):null),confL||'',m,
+  h('div',{class:'grid g2'},F('Teacher',f.t),cyc?F('Week or Cycle',f.w):F('Month',f.mo),F("Teacher's position",f.p),F('Grade level',f.g),F("Teacher's DepEd email",f.e),F("Teacher's number",f.ph),cyc?F('Focus indicator',f.fo):null),confL||'',m,
   h('div',{style:'margin-top:14px;display:flex;gap:10px;flex-wrap:wrap'},save,up||'',del||'')])}
 
 (function(){document.getElementById('v1').textContent=VER.firstDate;document.getElementById('v2').textContent='Updated '+VER.nowDate;document.querySelector('.vb.now').textContent='v'+VER.now;document.querySelector('.vb').textContent='v'+VER.first})();
 (function(){var c=document.getElementById('clock'),d1=new Intl.DateTimeFormat('en-PH',{timeZone:'Asia/Manila',weekday:'long',year:'numeric',month:'long',day:'numeric'}),t1=new Intl.DateTimeFormat('en-PH',{timeZone:'Asia/Manila',hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true});
  function tick(){var n=new Date();c.innerHTML='';c.append(h('b',{},t1.format(n)),h('span',{},d1.format(n)))}tick();setInterval(tick,1000)})();
 
+function videoEmbed(url){
+ var u=String(url||''),m;
+ if(m=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{11})/))return h('iframe',{src:'https://www.youtube.com/embed/'+m[1]+'?rel=0',allow:'accelerometer; encrypted-media; picture-in-picture; fullscreen',allowfullscreen:'true',loading:'lazy',title:'Tutorial video'});
+ if(m=u.match(/drive\.google\.com\/file\/d\/([\w-]+)/))return h('iframe',{src:'https://drive.google.com/file/d/'+m[1]+'/preview',allow:'autoplay; fullscreen',allowfullscreen:'true',loading:'lazy',title:'Tutorial video'});
+ if(/facebook\.com|fb\.watch/.test(u))return h('iframe',{src:'https://www.facebook.com/plugins/video.php?href='+encodeURIComponent(u)+'&show_text=false',allow:'encrypted-media; picture-in-picture; fullscreen',allowfullscreen:'true',loading:'lazy',title:'Tutorial video'});
+ return h('video',{src:u,controls:'true',preload:'metadata',playsinline:'true'})}
+function copyText(txt,btn){navigator.clipboard.writeText(txt).then(function(){var o=btn.textContent;btn.textContent='Copied!';setTimeout(function(){btn.textContent=o},1300)})}
+function shareCard(title,url,qr,note,file){
+ var cp=h('button',{class:'btn y s'},'Copy link'),sh=h('button',{class:'btn o s'},'Share'),dl=h('a',{class:'btn o s',href:qr,download:file,style:'text-decoration:none'},'Download QR');
+ cp.onclick=function(){copyText(url,cp)};
+ sh.onclick=function(){if(navigator.share)navigator.share({title:title,text:title,url:url}).catch(function(){});else copyText(url,cp)};
+ return h('div',{class:'card sharec'},h('img',{src:qr,alt:'QR code for '+title}),h('div',{style:'flex:1;min-width:220px'},h('h3',{},title),h('div',{class:'hint'},note),h('p',{style:'margin:8px 0;word-break:break-all'},h('a',{href:url,target:'_blank',rel:'noopener'},url)),h('div',{style:'display:flex;gap:8px;flex-wrap:wrap'},cp,sh,dl)))}
 function homeView(box){
  var T=S.cfg.tutorials||{};
- function tc(icon,title,text,url,btn){return h('div',{class:'card'},h('div',{class:'ic'},icon),h('h3',{},title),h('div',{class:'hint'},text),url?h('a',{class:'btn y s',href:url,target:'_blank',rel:'noopener',style:'align-self:flex-start;text-decoration:none'},btn):h('span',{class:'pill w',style:'align-self:flex-start'},'Video coming soon'))}
- box.append(h('h2',{style:'margin-top:0'},'Tutorials'),h('div',{class:'tut'},
-  tc('\ud83d\udcf8','How to share screenshots in Project SUBAY','Learn how to take a whole screen screenshot and upload it here.',T.subay,'Watch the video'),
-  tc('\ud83c\udf93','How to upload in BAYAN Academy','Learn how to upload your Pre-Conference, Observation and Post-Conference data.',T.bayan,'Watch the video')),
-  h('div',{style:'margin-top:10px'},h('a',{href:'https://organization.blueshirt.work/login',target:'_blank',rel:'noopener'},'Open BAYAN Academy')));
+ function tc(icon,title,text,url){return h('div',{class:'card'},h('div',{style:'display:flex;gap:10px;align-items:center'},h('div',{class:'ic'},icon),h('h3',{style:'margin:0'},title)),h('div',{class:'hint'},text),h('div',{class:'vid'},videoEmbed(url)))}
+ box.append(h('div',{class:'card two'},h('h3',{},'Two ways to upload your report'),h('div',{class:'grid g2'},
+   h('div',{},h('b',{},'1. Upload a screenshot'),h('div',{class:'hint'},'Take a screenshot of the whole screen. Project SUBAY reads the teacher name and the week for you. You check the summary and edit it if needed.')),
+   h('div',{},h('b',{},'2. Type the details yourself'),h('div',{class:'hint'},'No screenshot needed. Type the details and confirm that they are the same as the data you uploaded in BAYAN Academy.'))),
+   h('div',{class:'hint',style:'margin-top:8px'},'You can also save a draft and finish it later.')),
+  h('h2',{},'Tutorials'),h('div',{class:'tut'},
+  tc('\ud83d\udcf8','Project SUBAY: how to upload','Register, sign in, then upload a screenshot or type the details.',T.subay||DEFAULT_VIDEOS.subay),
+  tc('\ud83c\udf93','BAYAN Academy: how to upload','Upload your Pre-Conference, Observation and Post-Conference data.',T.bayan||DEFAULT_VIDEOS.bayan)),
+  h('h2',{},'Share and scan'),h('div',{class:'tut'},
+   shareCard('Project SUBAY, Division Monitoring for the TEACEP Coaching and Mentoring',SITE_URL,APP_QR,'Scan to open the portal, or share the link with your fellow Master Teachers.','Project SUBAY QR.png'),
+   shareCard('BAYAN Academy',BAYAN_URL,BAYAN_QR,'Scan to open the BAYAN Academy sign in page.','BAYAN Academy QR.png')));
  var st=h('div',{class:'card',style:'margin-top:22px'},h('div',{class:'hint'},'Loading upload progress...'));
  box.append(h('h2',{},'Upload progress'),st);
  call('stats').then(function(s){st.innerHTML='';
@@ -295,17 +336,19 @@ function goHome(){if(S.role==='mt'&&S.token){S.tab='dash';S.pendingForm=null;loa
 (function(){var b=document.querySelector('.brand');b.setAttribute('role','button');b.setAttribute('tabindex','0');b.setAttribute('title','Go to the home menu');b.style.cursor='pointer';b.addEventListener('click',goHome);b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();goHome()}})})();
 
 /* ---------- staff ---------- */
-function staffStart(){S.tab='ov';S.dist='';call('adminData').then(function(a){S.a=a;staffRender()}).catch(function(e){alert(e.message)})}
+function staffStart(keep){if(!keep){S.tab='ov';S.dist=''}call('adminData').then(function(a){splitDemo(a);S.a=a;staffRender()}).catch(function(e){alert(e.message)})}
+function splitDemo(a){var d={};a.allMts=a.mts;a.mts=a.mts.filter(function(m){if(m.demo)d[m.id]=1;return!m.demo});a.subs=a.subs.filter(function(x){return!d[x.mt]});a.teachers=a.teachers.filter(function(x){return!d[x.mt]})}
 function staffRender(){
- $nav.innerHTML='';[['ov','Master Teachers'],['dl','Excel download'],['em','Reminder emails'],['sh','Share link']].forEach(function(t){$nav.append(h('button',{class:S.tab===t[0]?'on':'',onclick:function(){S.tab=t[0];staffRender()}},t[1]))});
+ $nav.innerHTML='';[['ov','Master Teachers'],['tc','Teachers'],['ac','Accounts'],['lg','Activity'],['dl','Excel download'],['em','Reminder emails'],['sh','Share link']].filter(function(t){return S.role==='admin'||(t[0]!=='ac'&&t[0]!=='lg')}).forEach(function(t){$nav.append(h('button',{class:S.tab===t[0]?'on':'',onclick:function(){S.tab=t[0];staffRender()}},t[1]))});
  $who.innerHTML='';$who.append(h('div',{},S.role==='admin'?'Admin':'Viewer'),h('a',{href:'#',style:'color:#F2A81D',onclick:function(e){e.preventDefault();call('logout').finally(function(){authView()})}},'Sign out'));
- $app.innerHTML='';({ov:ovView,dl:dlView,em:emView,sh:shView})[S.tab]()}
+ $app.innerHTML='';({ov:ovView,tc:tcView,ac:acView,lg:lgView,dl:dlView,em:emView,sh:shView})[S.tab]()}
 function A(){return S.a}
 function mtSubs(id){return A().subs.filter(function(s){return s.mt===id})}
 function mtTeachers(id){var o={};A().teachers.filter(function(t){return t.mt===id}).forEach(function(t){o[norm(t.name)]=t.name});mtSubs(id).forEach(function(s){if(s.teacher&&!o[norm(s.teacher)])o[norm(s.teacher)]=s.teacher});return Object.keys(o).map(function(k){return o[k]})}
 function maxWeek(list){var m=0;list.forEach(function(s){if(S.cfg.forms[s.form].type==='cycle')m=Math.max(m,Number(s.week)||0)});return m}
 function summary(m){var all=mtSubs(m.id),l=all.filter(function(s){return s.status==='Uploaded'}),c={};FKEYS.forEach(function(k){c[k]=l.filter(function(s){return s.form===k}).length});var last=l.map(function(s){return s.uploaded}).sort().pop()||'';
- return {m:m,c:c,t:mtTeachers(m.id).length,wk:maxWeek(l),last:last,total:l.length,drafts:all.length-l.length}}
+ var gs={};l.forEach(function(s){if(s.form==='GUIDE'&&s.teacher)gs[norm(s.teacher)]=1});
+ return {m:m,g:Object.keys(gs).length,c:c,t:mtTeachers(m.id).length,wk:maxWeek(l),last:last,total:l.length,drafts:all.length-l.length}}
 function distList(){return S.cfg.districts}
 function ovView(){
  var a=A(),dist=h('select',{onchange:function(){S.dist=this.value;staffRender()}},h('option',{value:''},'All districts'));
@@ -313,22 +356,22 @@ function ovView(){
  var mts=a.mts.filter(function(m){return!S.dist||m.district===S.dist}).map(summary);
  var tt=mts.reduce(function(x,s){return x+s.t},0),up=mts.reduce(function(x,s){return x+s.total},0),act=mts.filter(function(s){return s.total}).length;
  var T=S.cfg.totalWeeks;
- var tb=h('table',{},h('tr',{},['Master Teacher','District','School','Teachers','Pre','Obs','Post','GUIDE','LAC','Monthly','Drafts','Progress','Last upload'].concat(a.role==='admin'?['PIN']:[]).map(function(x){return h('th',{},x)})));
+ var tb=h('table',{},h('tr',{},['Master Teacher','District','School','Teachers','Teachers on GUIDE Tool','Pre','Obs','Post','GUIDE','LAC','Monthly','Drafts','Progress','Last upload'].concat(a.role==='admin'?['PIN']:[]).map(function(x){return h('th',{},x)})));
  mts.sort(function(x,y){return x.m.district.localeCompare(y.m.district)||x.m.name.localeCompare(y.m.name)}).forEach(function(s){
   var pct=Math.min(100,Math.round(s.wk/T*100));
-  tb.append(h('tr',{style:'cursor:pointer',onclick:function(){detail(s.m.id)}},h('td',{},h('b',{},s.m.name),h('div',{class:'hint'},s.m.position)),h('td',{},s.m.district),h('td',{},s.m.school),h('td',{},s.t),
+  tb.append(h('tr',{style:'cursor:pointer',onclick:function(){detail(s.m.id)}},h('td',{},h('b',{},s.m.name),h('div',{class:'hint'},s.m.position)),h('td',{},s.m.district),h('td',{},s.m.school),h('td',{},s.t),h('td',{},s.g),
    FKEYS.map(function(k){return h('td',{},s.c[k]||h('span',{class:'hint'},'0'))}),h('td',{},s.drafts?h('span',{class:'pill w'},s.drafts):h('span',{class:'hint'},'0')),h('td',{style:'min-width:120px'},h('div',{class:'bigbar'},h('i',{style:'width:'+pct+'%'})),h('div',{class:'hint'},'Week '+s.wk+' of '+T)),h('td',{class:'hint'},s.last||'None yet'),
    a.role==='admin'?h('td',{},s.m.pin+(s.m.mustChange?' (default)':'')):null))});
  $app.append(h('div',{class:'bar',style:'padding:0'},h('h1',{},'Master Teachers'),h('div',{class:'sp'}),dist),
-  h('div',{class:'grid g3'},[['Master Teachers',mts.length],['Signed in and uploading',act],['Teachers being coached',tt],['Reports uploaded',up],['Drafts not yet uploaded',mts.reduce(function(x,s){return x+s.drafts},0)]].map(function(x){return h('div',{class:'card'},h('div',{class:'stat'},x[1]),h('div',{class:'hint'},x[0]))})),
+  h('div',{class:'grid g3'},[['Master Teachers',mts.length],['Signed in and uploading',act],['Teachers being coached',tt],['Teachers monitored with the GUIDE Tool',mts.reduce(function(x,s){return x+s.g},0)],['Reports uploaded',up],['Drafts not yet uploaded',mts.reduce(function(x,s){return x+s.drafts},0)]].map(function(x){return h('div',{class:'card'},h('div',{class:'stat'},x[1]),h('div',{class:'hint'},x[0]))})),
   h('h2',{},'Click a name to see the details'),h('div',{class:'tw'},tb))}
 function detail(id){
  var a=A(),m=a.mts.filter(function(x){return x.id===id})[0],subs=mtSubs(id),T=S.cfg.totalWeeks,c=h('div',{});
  c.append(h('h2',{style:'margin-top:0'},m.name),h('div',{class:'hint'},m.position+' | '+m.school+' | '+m.district+' | '+m.email+(m.phone?' | '+m.phone:'')));
- if(a.role==='admin')c.append(h('div',{style:'margin:8px 0'},h('span',{class:'pill'},'PIN: '+m.pin),' ',h('button',{class:'btn o s',onclick:function(){if(confirm('Reset this PIN to 2026? Uploads are kept.'))call('adminResetPin',{mt:id}).then(function(r){alert(r.message);return call('adminData')}).then(function(x){S.a=x;staffRender();detail(id)}).catch(function(e){alert(e.message)})}},'Reset PIN to 2026')));
+ if(a.role==='admin')c.append(h('div',{style:'margin:8px 0'},h('span',{class:'pill'},'PIN: '+m.pin),' ',h('button',{class:'btn o s',onclick:function(){if(confirm('Reset this PIN to 2026? Uploads are kept.'))call('adminResetPin',{mt:id}).then(function(r){alert(r.message);return call('adminData')}).then(function(x){splitDemo(x);S.a=x;staffRender();detail(id)}).catch(function(e){alert(e.message)})}},'Reset PIN to 2026')));
  var tn=mtTeachers(id);c.append(h('h3',{style:'margin-top:16px'},'Teachers observed ('+tn.length+')'));
  if(!tn.length)c.append(h('div',{class:'hint'},'None yet.'));
- tn.forEach(function(n){var t=a.teachers.filter(function(x){return x.mt===id&&norm(x.name)===norm(n)})[0]||{},box=h('div',{class:'card',style:'margin:8px 0;background:#fafcfa'},h('b',{},n),h('span',{class:'hint'},'  '+(t.grade||'')));
+ tn.forEach(function(n){var t=a.teachers.filter(function(x){return x.mt===id&&norm(x.name)===norm(n)})[0]||{},box=h('div',{class:'card',style:'margin:8px 0;background:#fafcfa'},h('b',{},n),h('div',{class:'hint'},[t.position,t.grade,t.email,t.phone].filter(Boolean).join(' | ')||'No profile yet'));
   ['PRE','OBS','POST','GUIDE'].forEach(function(k){box.append(chips(weeksSet(subs,k,n),T,SHORT[k]))});
   var fl=subs.filter(function(s){return s.status==='Uploaded'&&norm(s.teacher)===norm(n)&&s.focus}).sort(function(x,y){return Number(x.week)-Number(y.week)||x.created.localeCompare(y.created)});
   if(fl.length){var seen={};fl.forEach(function(s){var k='W'+s.week;seen[k]=seen[k]||[];if(seen[k].indexOf(s.focus)<0)seen[k].push(s.focus)});box.append(h('div',{class:'lbl'},'Focus indicator by week'),h('div',{class:'hint'},Object.keys(seen).map(function(k){return k+': '+seen[k].join(', ')}).join('  |  ')))}
@@ -355,8 +398,10 @@ function dlView(){
   var ids={};a.mts.forEach(function(x){ids[x.id]=x});
   var det=[['District','Master Teacher','Form','Teacher','Week or Cycle','Month','Grade','Focus indicator','Method','Status','Encoded','Uploaded','Last edited','Times edited']].concat(a.subs.map(function(s){var x=ids[s.mt]||{};return [x.district,x.name,SHORT[s.form],s.teacher,s.week,s.month,s.grade,s.focus,s.method,s.status,s.created,s.uploaded,s.edits?s.updated:'',s.edits]}));
   XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(det),nm('All Uploads'));
+  var tr=[['District','Master Teacher','Teacher','Position','Grade level','DepEd email','Contact','School','GUIDE Tool uploads','Weeks monitored']].concat(allTeachers().map(function(t){return [t.district,t.mt,t.name,t.position,t.grade,t.email,t.phone,t.school,t.guide,t.weeks.join(', ')]}));
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(tr),nm('Teacher Profiles'));
   XLSX.writeFile(wb,'BAYAN MT Coaching Monitoring '+new Date().toISOString().slice(0,10)+'.xlsx');busy(b,false)}).catch(function(e){busy(b,false);msg(m,'err',e.message)})};
- $app.append(h('h1',{},'Excel download'),h('div',{class:'card'},h('p',{},'The file has a summary sheet for all districts, one sheet for each district, and a sheet with every upload (including the focus indicator of each week).'),b,m))}
+ $app.append(h('h1',{},'Excel download'),h('div',{class:'card'},h('p',{},'The file has a summary sheet for all districts, one sheet for each district, and a sheet with every upload (including the focus indicator of each week), and a sheet of teacher profiles with the GUIDE Tool count. The sample account is not included.'),b,m))}
 function emView(){
  var a=A(),wk=h('input',{type:'number',min:1,max:99,value:Math.max(1,maxWeek(a.subs.filter(function(s){return s.status==='Uploaded'}))),style:'max-width:120px'}),out=h('div',{});
  function draw(){out.innerHTML='';var W=Number(wk.value)||1;
@@ -376,4 +421,47 @@ function shView(){
  var b=h('button',{class:'btn y'},'Copy link');b.onclick=function(){navigator.clipboard.writeText(SITE_URL).then(function(){b.textContent='Copied!';setTimeout(function(){b.textContent='Copy link'},1200)})};
  var dl=h('a',{class:'btn o',href:APP_QR,download:'Project SUBAY QR.png'},'Download QR code');
  $app.append(h('h1',{},'Share the portal'),h('div',{class:'card'},h('p',{},'Give this link or QR code to the Master Teachers.'),h('pre',{class:'mail',style:'max-height:none;word-break:break-all'},SITE_URL),h('div',{style:'display:flex;gap:10px;flex-wrap:wrap;margin:10px 0'},b,dl),h('img',{src:APP_QR,alt:'QR code of the portal link',style:'width:240px;height:240px;border:1px solid var(--line);border-radius:12px'})))}
+
+function allTeachers(){var a=A(),out=[];a.mts.forEach(function(m){var subs=mtSubs(m.id);mtTeachers(m.id).forEach(function(n){
+  var t=a.teachers.filter(function(x){return x.mt===m.id&&norm(x.name)===norm(n)})[0]||{},ts=subs.filter(function(s){return norm(s.teacher)===norm(n)}),last=ts.slice().sort(function(x,y){return y.created.localeCompare(x.created)})[0]||{};
+  var g=ts.filter(function(s){return s.form==='GUIDE'&&s.status==='Uploaded'});
+  out.push({name:n,position:t.position||last.position||'',grade:t.grade||last.grade||'',email:t.email||last.email||'',phone:t.phone||last.phone||'',school:t.school||m.school,mt:m.name,mtId:m.id,district:m.district,guide:g.length,weeks:g.map(function(s){return Number(s.week)||0}).filter(Boolean).sort(function(x,y){return x-y}).filter(function(v,i,r){return r.indexOf(v)===i})})})});return out}
+function tcView(){
+ var a=A(),dist=h('select',{onchange:function(){S.tdist=this.value;S.tmt='';staffRender()}},h('option',{value:''},'All districts'));
+ S.cfg.districts.forEach(function(d){var o=h('option',{value:d},d);if(d===S.tdist)o.selected=true;dist.append(o)});
+ var mtSel=h('select',{onchange:function(){S.tmt=this.value;staffRender()}},h('option',{value:''},'All Master Teachers'));
+ a.mts.filter(function(m){return!S.tdist||m.district===S.tdist}).sort(function(x,y){return x.name.localeCompare(y.name)}).forEach(function(m){var o=h('option',{value:m.id},m.name);if(m.id===S.tmt)o.selected=true;mtSel.append(o)});
+ var all=allTeachers().filter(function(t){return(!S.tdist||t.district===S.tdist)&&(!S.tmt||t.mtId===S.tmt)});
+ var mon=all.filter(function(t){return t.guide>0}).length;
+ var tb=h('table',{},h('tr',{},['Teacher','Position','Grade level','DepEd email','School','Master Teacher','District','GUIDE Tool uploads','Weeks monitored'].map(function(x){return h('th',{},x)})));
+ all.sort(function(x,y){return x.district.localeCompare(y.district)||x.mt.localeCompare(y.mt)||x.name.localeCompare(y.name)}).forEach(function(t){tb.append(h('tr',{},h('td',{},h('b',{},t.name)),h('td',{},t.position),h('td',{},t.grade),h('td',{},t.email),h('td',{},t.school),h('td',{},t.mt),h('td',{},t.district),h('td',{},t.guide?h('span',{class:'pill'},t.guide):h('span',{class:'hint'},'0')),h('td',{class:'hint'},t.weeks.length?t.weeks.map(function(w){return'W'+w}).join(', '):'')))});
+ var dt=h('table',{},h('tr',{},['District','Master Teachers','Teachers','Monitored with GUIDE Tool','Not yet monitored'].map(function(x){return h('th',{},x)})));
+ var every=allTeachers();S.cfg.districts.forEach(function(d){var ts=every.filter(function(t){return t.district===d});if(!ts.length&&!a.mts.some(function(m){return m.district===d}))return;var m=ts.filter(function(t){return t.guide>0}).length;
+  dt.append(h('tr',{},h('td',{},d),h('td',{},a.mts.filter(function(x){return x.district===d}).length),h('td',{},ts.length),h('td',{},m),h('td',{},ts.length-m)))});
+ var ev=every.filter(function(t){return t.guide>0}).length;
+ $app.append(h('div',{class:'bar',style:'padding:0'},h('h1',{},'Teachers'),h('div',{class:'sp'}),dist,mtSel),
+  h('div',{class:'grid g3'},[['Teachers listed',all.length],['Monitored with the GUIDE Tool',mon],['Not yet monitored',all.length-mon],['Whole division, teachers',every.length],['Whole division, monitored with the GUIDE Tool',ev]].map(function(x){return h('div',{class:'card'},h('div',{class:'stat'},x[1]),h('div',{class:'hint'},x[0]))})),
+  h('h2',{},'By district'),h('div',{class:'tw'},dt),h('h2',{},'Teacher profiles'),all.length?h('div',{class:'tw'},tb):h('div',{class:'card'},'No teachers yet.'))}
+function acView(){
+ var a=A(),isA=S.role==='admin',tb=h('table',{},h('tr',{},['Name','Position','District','School','DepEd email','Contact','PIN','Registered','Last sign in',''].map(function(x){return h('th',{},x)})));
+ a.allMts.slice().sort(function(x,y){return Number(!!x.demo)-Number(!!y.demo)||x.district.localeCompare(y.district)||x.name.localeCompare(y.name)}).forEach(function(m){
+  var act=h('td',{style:'white-space:nowrap'});
+  if(isA){act.append(h('button',{class:'btn o s',onclick:function(){editMt(m)}},'Edit'),' ',h('button',{class:'btn o s',onclick:function(){if(confirm('Reset the PIN of '+m.name+' to 2026? Uploads are kept.'))call('adminResetPin',{mt:m.id}).then(function(r){alert(r.message);staffStart(true)}).catch(function(e){alert(e.message)})}},'Reset PIN'),' ',h('button',{class:'btn r s',onclick:function(){delMt(m)}},'Delete'))}
+  tb.append(h('tr',{},h('td',{},h('b',{},m.name),m.demo?h('div',{class:'hint'},'Sample account, not counted'):null),h('td',{},m.position),h('td',{},m.district),h('td',{},m.school),h('td',{},m.email),h('td',{},m.phone||''),h('td',{},isA?m.pin+(m.mustChange?' (default)':''):'Hidden'),h('td',{class:'hint'},m.created||''),h('td',{class:'hint'},m.last||'Never'),act))});
+ $app.append(h('h1',{},'Master Teacher accounts'),h('div',{class:'hint'},a.mts.length+' real accounts. The sample account is not included in any count.'),h('div',{class:'tw',style:'margin-top:10px'},tb))}
+function editMt(m){
+ var f={n:h('input',{value:m.name}),p:h('input',{value:m.position}),d:sel(S.cfg.districts,m.district,''),s:h('input',{value:m.school}),e:h('input',{type:'email',value:m.email}),ph:h('input',{type:'tel',value:m.phone||''})},msgb=h('div',{}),sv=h('button',{class:'btn y'},'Save changes'),mo;
+ sv.onclick=function(){busy(sv,true);call('adminEditMt',{mt:m.id,name:f.n.value,position:f.p.value,district:f.d.value,school:f.s.value,email:f.e.value,phone:f.ph.value}).then(function(){mo.remove();staffStart(true)}).catch(function(e){busy(sv,false);msg(msgb,'err',e.message)})};
+ mo=modal([h('h2',{style:'margin-top:0'},'Edit account'),h('div',{class:'grid g2'},F('Full name',f.n),F('Position',f.p),F('District',f.d),F('School',f.s),F('DepEd email',f.e),F('Contact number',f.ph)),msgb,h('div',{style:'margin-top:14px;display:flex;gap:10px'},sv,h('button',{class:'btn o',onclick:function(){mo.remove()}},'Cancel'))])}
+function delMt(m){
+ if(!confirm('Delete the account of '+m.name+'?\n\nThis also deletes all of their uploads, drafts, screenshots and teacher list. This cannot be undone.'))return;
+ if(!confirm('Please confirm once more. Delete '+m.name+' and everything under this account?'))return;
+ call('adminDeleteMt',{mt:m.id}).then(function(r){alert(r.message);staffStart(true)}).catch(function(e){alert(e.message)})}
+function lgView(){
+ var box=h('div',{},h('div',{class:'hint'},'Opening the list...')),rf=h('button',{class:'btn o s'},'Refresh');
+ function load(){call('adminLog').then(function(r){box.innerHTML='';if(!r.rows.length)return box.append(h('div',{class:'card'},'No activity yet.'));
+  var tb=h('table',{},h('tr',{},['Time','Who','Role','What happened','Details'].map(function(x){return h('th',{},x)})));
+  r.rows.forEach(function(x){tb.append(h('tr',{},h('td',{class:'hint',style:'white-space:nowrap'},x.time),h('td',{},h('b',{},x.who)),h('td',{},x.role==='mt'?'Master Teacher':(x.role==='admin'?'Admin':'Viewer')),h('td',{},x.action),h('td',{class:'hint'},x.detail)))});
+  box.append(h('div',{class:'tw'},tb))}).catch(function(e){box.innerHTML='';msg(box,'err',e.message)})}
+ rf.onclick=load;$app.append(h('div',{class:'bar',style:'padding:0'},h('h1',{},'Activity'),h('div',{class:'sp'}),rf),h('div',{class:'hint'},'The newest 200 actions. Passwords and PINs are never written here.'),box);load()}
 </script></body></html>
